@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keomany Sackdavong — CV</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+    color: #2f4048;
+    font-size: 8.2pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 9mm 9mm 6mm 9mm;
+    position: relative;
+    background: #fff;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    background: #17505d;
+    border-radius: 7px;
+    padding: 6mm 9mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5mm;
+  }
+  .header h1 {
+    color: #ffffff;
+    font-size: 23pt;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    line-height: 1.1;
+  }
+  .header .role {
+    color: #a9cdd6;
+    font-size: 9pt;
+    margin-top: 2.5mm;
+    letter-spacing: 0.2px;
+  }
+  .header .contact {
+    color: #cfe3e8;
+    font-size: 7.8pt;
+    margin-top: 2.5mm;
+  }
+  .avatar {
+    width: 24mm; height: 24mm;
+    border-radius: 50%;
+    border: 2.5px solid #ffffff;
+    object-fit: cover;
+    flex-shrink: 0;
+    margin-left: 8mm;
+  }
+
+  /* ---------- STAT ROW ---------- */
+  .stats { display: flex; gap: 3mm; margin-bottom: 5mm; }
+  .stat {
+    flex: 1;
+    border: 1px solid #dbe4e8;
+    border-top: 2.5px solid #2a7f90;
+    border-radius: 4px;
+    padding: 3.5mm 2mm;
+    text-align: center;
+  }
+  .stat .num {
+    color: #17505d;
+    font-size: 15pt;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .stat .lbl {
+    color: #7b8f97;
+    font-size: 5.6pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 2mm;
+    line-height: 1.35;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .cols { display: flex; gap: 6mm; }
+  .col-l { width: 40%; }
+  .col-r { width: 60%; }
+
+  /* ---------- SECTION HEADS ---------- */
+  .sec {
+    background: #eef3f5;
+    border-left: 3.5px solid #2a7f90;
+    padding: 2.2mm 3mm;
+    margin-bottom: 3.2mm;
+  }
+  .sec h2 {
+    color: #17505d;
+    font-size: 8.2pt;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+  }
+  .block { margin-bottom: 3.2mm; }
+
+  /* ---------- SUMMARY ---------- */
+  .summary { text-align: justify; color: #45585f; }
+  .callout {
+    border-left: 3px solid #d98b3a;
+    background: #fbf7f2;
+    padding: 2.5mm 3mm;
+    margin-top: 3mm;
+    font-size: 7.6pt;
+    color: #5a6a70;
+  }
+  .callout b { color: #2f4048; }
+
+  /* ---------- SKILL BARS ---------- */
+  .skill { margin-bottom: 2.3mm; }
+  .skill .row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 1.1mm;
+  }
+  .skill .name { font-weight: 700; color: #2f4048; font-size: 7.9pt; }
+  .skill .lvl { color: #8a9aa1; font-size: 6.8pt; }
+  .track { height: 2.6px; background: #e3eaed; border-radius: 2px; }
+  .fill { height: 2.6px; background: #2a7f90; border-radius: 2px; }
+
+  /* ---------- LANGUAGES ---------- */
+  .lang { display: flex; align-items: center; margin-bottom: 2.4mm; }
+  .lang .n { width: 22mm; font-weight: 700; font-size: 7.9pt; }
+  .dots { display: flex; gap: 1.4mm; margin-right: 3mm; }
+  .dot { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #d5dee2; }
+  .dot.on { background: #17505d; }
+  .lang .t { color: #7b8f97; font-size: 7.2pt; }
+
+  /* ---------- REACH PANEL ---------- */
+  .panel {
+    border: 1px solid #dbe4e8;
+    border-radius: 5px;
+    padding: 4mm;
+    display: flex;
+    gap: 4mm;
+  }
+  .panel .big { color: #17505d; font-size: 20pt; font-weight: 800; line-height: 0.95; }
+  .panel .bigsub { color: #7b8f97; font-size: 5.6pt; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; margin-top: 1mm; }
+  .grid { display: flex; flex-wrap: wrap; width: 24mm; min-width: 24mm; flex-shrink: 0; gap: 1.4mm; margin-top: 1mm; }
+  .cell { width: 2.6mm; height: 2.6mm; border-radius: 50%; background: #17505d; }
+  .cell.off { background: #ffffff; border: 0.6px solid #b9c8ce; }
+  .panel .txt { color: #45585f; font-size: 7.6pt; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 3mm; }
+  .tag {
+    border: 1px solid #cbd8dd; border-radius: 9px;
+    padding: 0.8mm 2.4mm; font-size: 6.6pt; color: #3f545c; font-weight: 600;
+  }
+
+  /* ---------- COMPETENCIES ---------- */
+  .comp { color: #45585f; font-size: 7.8pt; line-height: 1.65; }
+  .cgrp { margin-bottom: 2.4mm; }
+  .cgrp .clabel {
+    color: #2a7f90; font-size: 6.8pt; font-weight: 800;
+    letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 0.8mm;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .tl { position: relative; padding-left: 6mm; }
+  .tl::before {
+    content: ""; position: absolute; left: 1.55mm; top: 2mm; bottom: 2mm;
+    width: 0.7px; background: #cfdbe0;
+  }
+  .job { position: relative; margin-bottom: 3.6mm; }
+  .job::before {
+    content: ""; position: absolute; left: -6mm; top: 1mm;
+    width: 3.1mm; height: 3.1mm; border-radius: 50%;
+    background: #fff; border: 1.6px solid #2a7f90;
+  }
+  .job .date {
+    color: #d98b3a; font-size: 6.8pt; font-weight: 800;
+    letter-spacing: 0.6px; text-transform: uppercase;
+  }
+  .job .title { font-size: 9.4pt; font-weight: 800; color: #22333a; margin-top: 0.6mm; }
+  .job .org { font-size: 7.8pt; color: #2a7f90; font-weight: 700; margin-bottom: 1.4mm; }
+  .job .org .meta { color: #8a9aa1; font-weight: 500; font-style: italic; }
+  .job ul { list-style: none; }
+  .job li {
+    position: relative; padding-left: 3.2mm; margin-bottom: 0.9mm;
+    color: #45585f; font-size: 7.7pt; line-height: 1.5;
+  }
+  .job li::before {
+    content: "▪"; position: absolute; left: 0; color: #9fb3ba; font-size: 6.5pt;
+  }
+  .hl { color: #17505d; font-weight: 700; }
+
+  /* ---------- EDUCATION / CERTS / REFS ---------- */
+  .ed .deg { font-size: 9pt; font-weight: 800; color: #22333a; }
+  .ed .sch { font-size: 7.9pt; color: #2a7f90; font-weight: 700; }
+  .ed .yr { font-size: 7.3pt; color: #8a9aa1; margin-bottom: 1.6mm; }
+  .ed .note { font-size: 7.5pt; color: #5a6a70; }
+  .cert { font-size: 7.9pt; color: #45585f; margin-bottom: 1.8mm; }
+  .cert b { color: #22333a; }
+  .ref { margin-bottom: 3mm; }
+  .ref .rn { font-size: 8.2pt; font-weight: 700; color: #22333a; }
+  .ref .rr { font-size: 7.4pt; color: #5a6a70; font-style: italic; }
+  .ref .rc { font-size: 7.2pt; color: #2a7f90; }
+
+  /* ---------- FOOTER ---------- */
+  .foot {
+    position: absolute; bottom: 5mm; left: 0; right: 0;
+    text-align: center; font-size: 6.6pt; color: #a3b3b9;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+
+  <div class="header">
+    <div>
+      <h1>KEOMANY SACKDAVONG</h1>
+      <div class="role">MEAL &amp; Data Science Lead &nbsp;|&nbsp; Python · SQL · Machine Learning · DHIS2 · Power BI</div>
+      <div class="contact">Vientiane Capital, Lao PDR &nbsp;·&nbsp; +856 20 9210 5390 &nbsp;·&nbsp; keomany.sdk@gmail.com</div>
+    </div>
+    <img class="avatar" src="photo.jpg" alt="">
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">13+</div><div class="lbl">Years in M&amp;E,<br>Data &amp; IT</div></div>
+    <div class="stat"><div class="num">17</div><div class="lbl">Provinces<br>(National Data)</div></div>
+    <div class="stat"><div class="num">6+</div><div class="lbl">Years Analytics<br>&amp; Dashboards</div></div>
+    <div class="stat"><div class="num">5+</div><div class="lbl">Programmes<br>MEAL Systems Built</div></div>
+    <div class="stat"><div class="num">50+</div><div class="lbl">Staff Trained<br>&amp; Mentored</div></div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT -->
+    <div class="col-l">
+
+      <div class="block">
+        <div class="sec"><h2>Professional Summary</h2></div>
+        <div class="summary">
+          MEAL leader and data scientist with a Computer Science foundation and
+          13+ years across evaluation, analytics and IT. Designs indicator and
+          evaluation frameworks, then builds the analytics behind them — data
+          pipelines, statistical and machine-learning models in Python and SQL,
+          and dashboards that decision-makers act on. Developer-level DHIS2 and
+          advanced Power BI, with a track record in data-quality frameworks, AI
+          and automation, and capacity-building.
+        </div>
+        <div class="callout">
+          <b>Recent initiative — AI &amp; automation (KSV Academy):</b>
+          designed and deployed LLM-based agents and automated analysis and
+          reporting workflows, cutting manual data-preparation time across
+          recurring analytical tasks.
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="sec"><h2>Technical Proficiency</h2></div>
+
+        <div class="skill"><div class="row"><span class="name">Python (pandas, NumPy, automation)</span><span class="lvl">Advanced</span></div><div class="track"><div class="fill" style="width:88%"></div></div></div>
+        <div class="skill"><div class="row"><span class="name">SQL &amp; Databases</span><span class="lvl">Advanced</span></div><div class="track"><div class="fill" style="width:88%"></div></div></div>
+        <div class="skill"><div class="row"><span class="name">Machine Learning</span><span class="lvl">Proficient</span></div><div class="track"><div class="fill" style="width:72%"></div></div></div>
+        <div class="skill"><div class="row"><span class="name">Statistical Analysis</span><span class="lvl">Advanced</span></div><div class="track"><div class="fill" style="width:85%"></div></div></div>
+        <div class="skill"><div class="row"><span class="name">Power BI</span><span class="lvl">Advanced</span></div><div class="track"><div class="fill" style="width:88%"></div></div></div>
+        <div class="skill"><div class="row"><span class="name">DHIS2 (incl. mapping/dashboards)</span><span class="lvl">Developer</span></div><div class="track"><div class="fill" style="width:93%"></div></div></div>
+      </div>
+
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-r">
+
+      <div class="block">
+        <div class="sec"><h2>National Data-Systems Reach</h2></div>
+        <div class="panel">
+          <div>
+            <div class="big">17</div>
+            <div class="bigsub">of 18<br>Provinces</div>
+          </div>
+          <div style="flex:1">
+            <div style="display:flex; gap:4mm;">
+              <div class="grid">
+                <i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i>
+                <i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i>
+                <i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell off"></i>
+              </div>
+              <div class="txt">
+                Built and supported national government data systems with the
+                Ministry of Health (CHAS) across all regions of Lao PDR —
+                national DHIS2 platform, analytical reporting and dashboards.
+              </div>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">SQL</span>
+              <span class="tag">Machine Learning</span><span class="tag">Power BI</span>
+              <span class="tag">Tableau</span><span class="tag">DHIS2</span>
+              <span class="tag">Kobo</span><span class="tag">Donor Reporting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="sec"><h2>Core Competencies</h2></div>
+        <div class="comp">
+          <div class="cgrp">
+            <div class="clabel">Data Science &amp; Analytics</div>
+            Predictive Modelling &amp; Machine Learning (regression, classification,
+            clustering) · Statistical Analysis &amp; Hypothesis Testing · Data
+            Pipelines, ETL &amp; Database Design · Dashboard Development &amp; Data
+            Visualisation · AI &amp; Automation Workflows · Web Application
+            Development · Tableau · Advanced Excel · SPSS
+          </div>
+          <div class="cgrp">
+            <div class="clabel">MEAL &amp; Evaluation</div>
+            Indicator &amp; Results Framework Design · Global Fund and FCDO Donor
+            Reporting · Data-Quality Assessment &amp; Assurance (DQA, HFC,
+            back-checks) · Baseline / Endline Survey Design (Kobo, SurveyCTO) ·
+            Data Confidentiality &amp; Governance · Capacity Building for
+            Government Counterparts
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="sec"><h2>Languages</h2></div>
+        <div class="lang">
+          <span class="n">Lao</span>
+          <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span>
+          <span class="t">Native</span>
+        </div>
+        <div class="lang">
+          <span class="n">English</span>
+          <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span>
+          <span class="t">Professional</span>
+        </div>
+        <div class="lang">
+          <span class="n">Thai</span>
+          <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span>
+          <span class="t">Professional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:1mm;">
+    <div class="sec"><h2>Career Journey — Current Role</h2></div>
+    <div class="tl">
+
+      <div class="job">
+        <div class="date">Oct 2024 – Present</div>
+        <div class="title">MEAL Team Leader</div>
+        <div class="org">Health Poverty Action (HPA), Lao PDR <span class="meta">· FCDO &amp; Global Fund</span></div>
+        <ul>
+          <li>Lead the <span class="hl">MEAL function across 5+ programmes</span> — indicator frameworks, evaluation design and donor reporting to FCDO and Global Fund — and build the analytics behind them in Python, SQL, Power BI and DHIS2; supervise 2 officers.</li>
+          <li>Built an automated <span class="hl">34-check data-quality framework</span> in Python applied to an <span class="hl">8,000+ record</span> surveillance dataset, with flagged-record triage, remediation plan and re-check criteria.</li>
+          <li>Designed a full-year indicator tracking system covering <span class="hl">16 Global Fund indicators</span> with automated period, semiannual and annual roll-up logic.</li>
+          <li>Train field and partner staff on data systems, quality standards and analytical tools.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="foot">Keomany Sackdavong &nbsp;·&nbsp; Page 1 of 2</div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <div class="cols">
+
+    <!-- LEFT -->
+    <div class="col-l">
+
+      <div class="block">
+        <div class="sec"><h2>Education</h2></div>
+        <div class="ed">
+          <div class="deg">B.Sc. Computer Science</div>
+          <div class="sch">Soutsaka Institute of Technology</div>
+          <div class="yr">Vientiane Capital · 2009 – 2014</div>
+          <div class="note">
+            Computer-science foundation in software development, databases,
+            statistics and systems — applied to analytics, modelling and
+            data platforms.
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="sec"><h2>Certifications</h2></div>
+        <div class="cert"><b>DQA Assessor</b> — WHO, 2022</div>
+        <div class="cert"><b>DHIS2 Data Analysis</b> — HISP/WHO, 2021</div>
+        <div class="cert"><b>SurveyCTO Advanced</b> — 2020</div>
+      </div>
+
+      <div class="block">
+        <div class="sec"><h2>References</h2></div>
+        <div class="ref">
+          <div class="rn">Vannapha Chittavalada</div>
+          <div class="rr">Deputy Country Director, HPA</div>
+          <div class="rc">v.chittavala@healthpovertyaction.org</div>
+        </div>
+        <div class="ref">
+          <div class="rn">Khamsook Phommavongsa</div>
+          <div class="rr">Senior Program Manager, HPA</div>
+          <div class="rc">K.phommavongsa@healthpovertyaction.org</div>
+        </div>
+        <div class="ref">
+          <div class="rn">Praphad Syladouangchay</div>
+          <div class="rr">Former Malaria Program Manager</div>
+          <div class="rc">+856 20 9191 8879</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-r">
+      <div class="block">
+        <div class="sec"><h2>Career Journey (continued)</h2></div>
+        <div class="tl">
+
+          <div class="job">
+            <div class="date">Jan 2022 – Dec 2023</div>
+            <div class="title">HIV Data &amp; MERL Officer</div>
+            <div class="org">World Health Organization (WHO), Lao PDR <span class="meta">· Global Fund &amp; WHO HQ</span></div>
+            <ul>
+              <li>Supported the <span class="hl">national DHIS2 platform</span> and built statistical analysis and dashboards across all 17 provinces with the Ministry of Health (CHAS).</li>
+              <li>Led 4 national data-quality cycles (<span class="hl">~30% completeness gain</span>) and <span class="hl">trained &amp; mentored 50+ government staff</span> on data systems and reporting.</li>
+              <li>Produced statistical analyses and dashboards for Global Fund grants and WHO HQ; applied data-confidentiality standards.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="date">Sep 2019 – Jan 2022</div>
+            <div class="title">M&amp;E Team Leader &amp; MIS Officer</div>
+            <div class="org">Health Poverty Action (HPA), Lao PDR <span class="meta">· FCDO</span></div>
+            <ul>
+              <li>Led development of the <span class="hl">national MIS</span> and mobile data systems across 8+ district offices in 4 provinces.</li>
+              <li>Administered databases, servers and mobile data tools; managed procurement of IT/MIS resources.</li>
+              <li>Coordinated 10+ NGO/CSO data counterparts and produced statistical reports for FCDO.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="date">Nov 2018 – Sep 2019</div>
+            <div class="title">MEAL Officer</div>
+            <div class="org">Humanity &amp; Inclusion (HI), Lao PDR <span class="meta">· European Union</span></div>
+            <ul>
+              <li>Built data-collection tools and analysis for the EU-funded UXO programme, covering <span class="hl">3,000+ beneficiaries</span>.</li>
+              <li>Produced analytical reports and datasets for HI HQ (Brussels), the National Regulatory Authority and the EU.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="date">Nov 2015 – Nov 2018</div>
+            <div class="title">IT Officer</div>
+            <div class="org">Humanity &amp; Inclusion (HI), Lao PDR</div>
+            <ul>
+              <li>Managed network, cloud-server hosting, VPN and data-backup systems — hosting, security and data integrity.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="date">Jun 2013 – Oct 2015</div>
+            <div class="title">Senior Programmer Analyst</div>
+            <div class="org">3SD Development, Lao PDR</div>
+            <ul>
+              <li>Developed enterprise web applications and databases; designed server standards and trained junior developers.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="date">Sep 2011 – Dec 2011</div>
+            <div class="title">M&amp;E Volunteer</div>
+            <div class="org">Ministry of Natural Resources &amp; Environment – IWRM Project, Lao PDR</div>
+            <ul>
+              <li>Built data-collection tools, verified data integrity and produced analytical reports for senior management.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="foot">Keomany Sackdavong &nbsp;·&nbsp; Page 2 of 2</div>
+</div>
+
+</body>
+</html>
